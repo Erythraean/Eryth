@@ -39,12 +39,20 @@
 
   <p>i was typing this on a phone 21 minutes past midnight. expect many many typos.</p>
 
+  <p> LADOTC is a personal website with a section dedicated to computers and operating systems. one of its pages, x11.fyi is a response to wayland.fyi. The author agrees with some of its criticisms of X11, but disagrees with its recommendation of Wayland and raises several criticisms of their own.
+
+  check it out its actually a little cool
+  
+  https://ladotc.org/computers/x11.fyi/
+
+  this page is my response to LADOTCs arguments.</p>
+
   <blockquote>
     <p>&gt;wayland at its core is a very simple wire protocol</p>
     <p>As much as this is sort of true, why are we measuring pure size as the factor of which is better/good?</p>
   </blockquote>
 
-  <p>We arent measuring anything here, all we are saying is that wayland is simple. (and even if we were comparing, maybe itd more optimized because of its size, being relatively small. we could also bring up attack surface and overhead at ipc boundaries)</p>
+  <p>We arent measuring anything here, all hes saying is that wayland (at its core) is simple. (and even if we were comparing, maybe itd more optimized because of its size, being relatively small. we could also bring up attack surface and overhead at ipc boundaries)</p>
 
   <blockquote>
     <p>&gt;the default implementation sits at around 10k lines</p>
@@ -67,14 +75,14 @@
 
   <p>Not implementing bloated things is the solution when the bloat is optional by design. ( Unlike X11 where a window manager and X server must handle a massive surface area of legacy atoms and extensions just so standard toolkits don't segfault or misbehave) Wayland isolates features into discrete XML protocols.</p>
 
-  <p>if you don't want xdgactivation wp fractional scale, or whatever latest desktop-environment-driven freedesktop spec is trending this week, you simply don't bind the global. Your compositor shrinks, your attack surface disappears, and nothing breaks for clients that stick to wl_compositor wl_shm and xdg_shell. Decoupling optional policy from the core wire protocol is good design.</p>
+  <p>if you don't want xdgactivation wp fractional scale, or whatever latest desktop-environment-driven freedesktop spec is trending this week, you just dont bind the global, Your compositor shrinks, your attack surface disappears, and nothing breaks for clients that stick to wl_compositor wl_shm and xdg_shell. Decoupling optional policy from the core wire protocol is good design.</p>
 
   <blockquote>
     <p>&gt;wlroots kinda sucks</p>
     <p>Yes. but so does wayland</p>
   </blockquote>
 
-  <p>even then x11 would suck more</p>
+<p>wayland doesnt suck, and even if it did x11 would suck more. <a href="https://www.youtube.com/watch?v=1HBiakPuiqA">Homeless man calling another homeless man a broke ass</a></p>
 
   <blockquote>
     <p>Well why does it even need protocol extensions in the first place? ... being low level does not make it bad.</p>
@@ -109,7 +117,7 @@
     <p>Sure</p>
   </blockquote>
 
-  <p>k 👍</p>
+  <p>Sure (but better)</p>
 
   <blockquote>
     <p>&gt;X11 is the worst offender of beign barbaric</p>
@@ -145,7 +153,7 @@
     <p>My question here is though, why are there so many forks of forks of forks? If wayland is actually that simple, why are there so many layers to come out with an actual desktop?</p>
   </blockquote>
 
-  <p>Having small, single-purpose libraries (neuwld for buffer/rendering abstractions, neuswc for compositor management a tiny window manager on top) is the exact opposite of a monolith. You swap the piece you don't like without rewriting the entire thing. Calling it forks of forks is the equivalent of complaining that unix has separate libc libm and libz instead of one giant libeverything.so</p>
+  <p>Having small, single-purpose libraries (neuwld for buffer/rendering, neuswc for compositor management a tiny window manager on top) is the exact opposite of a monolith. You swap the piece you don't like without rewriting the entire thing. Calling it forks of forks is the equivalent of complaining that unix has separate libc libm and libz instead of one giant libeverything.so</p>
 
   <p>there are alot of great points though, like the network-transparency thing and cat-v.org.</p>
 
@@ -153,7 +161,7 @@
 
   <p>the real reason X11s network transparency sucked isnt that network transparency is bad it's that X11s protocol was synchronous and chatty over highlatency links and modern toolkits bypassed X11 drawing primitives to push giant pixmaps anyway</p>
 
-  <p>Special Interest Group thingy was also just straight up "autism = silly" humor that edgy programmers tend to have. im deadass so sorry</p>
+  <p>Special Interest Group thingy was also just straight up "autism = silly" humor that edgy programmers tend to have. fucking hate it also.</p>
 
 </body>
 </html>
