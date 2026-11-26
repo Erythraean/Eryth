@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>re: x11.fyi</title>
+  <style>
+    body {
+      max-width: 650px;
+      margin: 40px auto;
+      padding: 0 10px;
+      line-height: 1.6;
+      font-size: 18px;
+      color: #111;
+    }
+    h1, h2, h3 {
+      line-height: 1.2;
+    }
+    blockquote {
+      border-left: 2px solid #999;
+      margin-left: 0;
+      padding-left: 1em;
+      color: #444;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">/</a>
+    <a href="/articles/">articles/</a>
+    <span aria-current="page">re-x11-fyi-ladotc/</span>
+  </nav>
+
+  <hr>
+
+
+  <p>i was typing this on a phone 21 minutes past midnight. expect many many typos.</p>
+
+  <blockquote>
+    <p>&gt;wayland at its core is a very simple wire protocol</p>
+    <p>As much as this is sort of true, why are we measuring pure size as the factor of which is better/good?</p>
+  </blockquote>
+
+  <p>We arent measuring anything here, all we are saying is that wayland is simple. (and even if we were comparing, maybe itd more optimized because of its size, being relatively small. we could also bring up attack surface and overhead at ipc boundaries)</p>
+
+  <blockquote>
+    <p>&gt;the default implementation sits at around 10k lines</p>
+    <p>Again, why are we measuring pure lines of code? Also, nobody runs just the protocol, you can't compare the full X ecosystem to just the wayland protocol.</p>
+  </blockquote>
+
+  <p>Again, we arent comparing anything here. its just to show that the wire protocol of wayland is relatively small. maybe you are the one comparing them.</p>
+
+  <p>lets scroll a little bit more up bsck to the main title of wayland.fyi:</p>
+
+  <blockquote>
+    <p>Many have claimed that wayland 'sucks', the goal of this site is to not only promote and make alternative wayland software which fits the label of 'minimalist', but also to disprove many of the claims people make against wayland.</p>
+  </blockquote>
+
+  <p>hes (mainly) trying to explain that hes trying disprove many claims people make about wayland (about it being bloated and all).</p>
+
+  <blockquote>
+    <p>Just not implementing things is not the solution, instead, you should implement them better and more concise.</p>
+  </blockquote>
+
+  <p>Not implementing bloated things is the solution when the bloat is optional by design. ( Unlike X11 where a window manager and X server must handle a massive surface area of legacy atoms and extensions just so standard toolkits don't segfault or misbehave) Wayland isolates features into discrete XML protocols.</p>
+
+  <p>if you don't want xdgactivation wp fractional scale, or whatever latest desktop-environment-driven freedesktop spec is trending this week, you simply don't bind the global. Your compositor shrinks, your attack surface disappears, and nothing breaks for clients that stick to wl_compositor wl_shm and xdg_shell. Decoupling optional policy from the core wire protocol is good design.</p>
+
+  <blockquote>
+    <p>&gt;wlroots kinda sucks</p>
+    <p>Yes. but so does wayland</p>
+  </blockquote>
+
+  <p>even then x11 would suck more</p>
+
+  <blockquote>
+    <p>Well why does it even need protocol extensions in the first place? ... being low level does not make it bad.</p>
+  </blockquote>
+
+  <p>ohh boy</p>
+
+  <p>you misread the critique of wlroots no one dislikes wlroots for being low-level, neuswc and neuwld are lower level than wlroots. The problem with wlroots is that it is a monolithic opinionated framework that tries to be a one-size-fits-all over DRM, EGL, Vulkan, input, and dozens of unstable wlr-* protocols. It fucks its C API every few months, breaking downstream compositors, while dragging in massive dependency trees.</p>
+
+  <p>As for why protocol extensions exist in the first place, because wayland.xml intentionally only covers buffer passing, surfaces, and basic input. Anything desktop specific (layer shells, output management, screencopy) is supposed to be modular. The critique isn't that extensions existbut rather it's that wlroots made a tightly coupled pile of them directly into its core abstractions</p>
+
+  <blockquote>
+    <p>&gt;wlroots is extremely linux-centric</p>
+    <p>Sure, I agree that this is a problem with many originally linux-developed software.</p>
+  </blockquote>
+
+  <p>well great</p>
+
+  <blockquote>
+    <p>&gt;our better compositor library neuswc makes wayland good because it works on BSDs</p>
+    <p>Same thing as above, this is good and all but you're ignoring that there are Operating Systems/Unices other than Linux &amp; the BSDs.</p>
+  </blockquote>
+
+  <p>serious. what other Unix-like operating systems are actually running modern GPU-accelerated graphical desktops in 2026?? Illumos? Haiku (which isn't even Unix and has its own display server)? AIX? Commercial proprietary Unices from the 90s?</p>
+
+  <p>wlroots hardcodes Linux-isms (such as epoll, signalfd, timerfd, udev, logind/seatd assumptions) so deeply that porting it to FreeBSD or OpenBSD requires maintaining out-of-tree shims and patches. Designing neuswc cleanly around POSIX, kqueue/epoll means it actually treats Linux and the BSDs as first-class citizens instead of bolting BSD support on as an afterthought. Criticizing a project for not targeting dead proprietary Unices from 1994 is pure pedantry.</p>
+
+  <p>(and i dont want to be a jackass but i bet you use linux too, and thats alright)</p>
+
+  <blockquote>
+    <p>&gt;wlroots is fast moving and unstable</p>
+    <p>Sure</p>
+  </blockquote>
+
+  <p>k 👍</p>
+
+  <blockquote>
+    <p>&gt;X11 is the worst offender of beign barbaric</p>
+    <p>X is definitely very unnecessarily complex, I agree.</p>
+  </blockquote>
+
+  <p>from now on any point where he just agrees with shrub900 will just be skipped, i dont want to end up repeating everything like a parrot.</p>
+
+  <blockquote>
+    <p>&gt;libXfixes and libXfont2 therefore X11 le bad</p>
+    <p>No argument here, I hope this is a joke.</p>
+  </blockquote>
+
+  <p>his main point of why these exist is that x11 isnt modular and needs baked-in extension libraries to add new functionality, not that «X and Y therefore x11 bad». (actual points of his do ridicule these extensions, but thats besides the point.)</p>
+
+  <blockquote>
+    <p>In wayland it's just hidden elsewhere instead of the protocol itself. ... Explicit for whom?</p>
+  </blockquote>
+
+  <p>Explicit for the client and compositor authors. In X11 you call XMapWindow and pray with one hand on the qoran, and even then you have no guarantee of when the window actually appears or whether a reparenting window manager intercepted your geometry request or whether another client currently holds a global pointer grab that breaks your UI</p>
+
+  <p>in wayland the client allocates a buffer (DMA-BUF or SHM) renders a frame attaches it to a wl_surface and commits it nothing appears on the screen until you commit a complete frame</p>
+
+  <blockquote>
+    <p>This isn't really a point for wayland, it just again proves that, in this example the security model, isn't handled by wayland itself, but by the compositor.</p>
+  </blockquote>
+
+  <p>Yes. That is literally the entire point.</p>
+
+  <p>In X11 the protocol mandates a shared global namespace where any client can query the window tree (XQueryTree) read keystrokes globally (XQueryKeymap) and inject synthetic events into other windows, You cannot fix that without breaking X11 core protocol semantics (which is why X11 sandboxing requires proxy servers like Xpra or Xephyr)</p>
+
+  <blockquote>
+    <p>My question here is though, why are there so many forks of forks of forks? If wayland is actually that simple, why are there so many layers to come out with an actual desktop?</p>
+  </blockquote>
+
+  <p>Having small, single-purpose libraries (neuwld for buffer/rendering abstractions, neuswc for compositor management a tiny window manager on top) is the exact opposite of a monolith. You swap the piece you don't like without rewriting the entire thing. Calling it forks of forks is the equivalent of complaining that unix has separate libc libm and libz instead of one giant libeverything.so</p>
+
+  <p>there are alot of great points though, like the network-transparency thing and cat-v.org.</p>
+
+  <p>Dismissing network transparency as "it's not 1985" while idolizing Plan 9 is plain stupid by shrub900, and i hope even he realises this.</p>
+
+  <p>the real reason X11s network transparency sucked isnt that network transparency is bad it's that X11s protocol was synchronous and chatty over highlatency links and modern toolkits bypassed X11 drawing primitives to push giant pixmaps anyway</p>
+
+  <p>Special Interest Group thingy was also just straight up "autism = silly" humor that edgy programmers tend to have. im deadass so sorry</p>
+
+</body>
+</html>
