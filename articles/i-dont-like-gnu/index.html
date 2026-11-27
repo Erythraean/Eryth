@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>i don't like GNU</title>
+  <style>
+    body {
+      max-width: 650px;
+      margin: 40px auto;
+      padding: 0 10px;
+      line-height: 1.6;
+      font-size: 18px;
+      color: #111;
+    }
+    h1, h2, h3 {
+      line-height: 1.2;
+    }
+    blockquote {
+      border-left: 2px solid #999;
+      margin-left: 0;
+      padding-left: 1em;
+      color: #444;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  </style>
+  <link rel="icon" type="image/png" href="/img/Eryth.png">
+</head>
+
+<body>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">/</a>
+    <a href="/articles/">articles/</a>
+    <span aria-current="page">i-dont-like-gnu/</span>
+  </nav>
+
+  <hr>
+
+  <h1>why i don't like GNU</h1>
+
+  <p>GNU has always been an interesting project to me.</p>
+
+  <h2>My criticisms</h2>
+
+  <p>Here is my first reason why...</p>
+
+  <p>GNU started out as a good idea (as do other projects), but it has quickly fallen into "Embrace, Extend, Extinguish" and a load of other things.</p>
+
+  <p>GNU has done many bad things, but my (and many others) main complaint is mainly just bloat.</p>
+
+  <p>so i will comlain about that in this article.</p>
+
+  <p>Here is the <a href="https://pubs.opengroup.org/onlinepubs/9799919799/">Open Group specification for true</a>:</p>
+
+  <blockquote>
+    <pre>NAME
+
+    true — return true value
+
+SYNOPSIS
+
+    true
+
+DESCRIPTION
+
+    The true utility shall return with exit code zero.
+
+OPTIONS
+
+    None.
+
+OPERANDS
+
+    None.
+
+STDIN
+
+    Not used.
+
+INPUT FILES
+
+    None.
+
+ENVIRONMENT VARIABLES
+
+    None.
+
+ASYNCHRONOUS EVENTS
+
+    Default.
+
+STDOUT
+
+    Not used.
+
+STDERR
+
+    Not used.
+
+OUTPUT FILES
+
+    None.
+
+EXTENDED DESCRIPTION
+
+    None.
+
+EXIT STATUS
+
+    Zero.
+
+CONSEQUENCES OF ERRORS
+
+    None.</pre>
+  </blockquote>
+
+  <p>Simple enough, right? Can't be that bad? Just to show you, here is <a href="https://github.com/openbsd/src/blob/master/usr.bin/true/true.c">OpenBSD's implementation of true</a>:</p>
+
+  <blockquote>
+    <pre>int
+main(int argc, char *argv[])
+{
+	return (0);
+}</pre>
+  </blockquote>
+
+  <p>Cool, it did nothing and died with exit code 0.</p>
+
+  <p>Here's GNU's implementation of it:</p>
+
+  <p><a href="https://github.com/coreutils/coreutils/blob/master/src/true.c">GNU Coreutils: src/true.c</a></p>
+
+  <blockquote>
+    <pre>/* Exit with a status code indicating success.
+   Copyright (C) 1999-2026 Free Software Foundation, Inc.
+
+   This program is free software: you can redistribute it and/or modify
+   it under the terms of the GNU General Public License as published by
+   the Free Software Foundation, either version 3 of the License, or
+   (at your option) any later version.
+
+   This program is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU General Public License for more details.
+
+   You should have received a copy of the GNU General Public License
+   along with this program.  If not, see &lt;https://www.gnu.org/licenses/&gt;.  */
+
+#include &lt;config.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;sys/types.h&gt;
+#include "system.h"
+#include "true.h"
+
+#define EXIT_STATUS (true_mode != TRUE_TRUE)
+#define PROGRAM_NAME (true_mode == TRUE_TRUE ? "true" : "false")
+
+#define AUTHORS proper_name ("Jim Meyering")
+
+void
+usage (int status)
+{
+  printf (_("\
+Usage: %s [ignored command line arguments]\n\
+  or:  %s OPTION\n\
+"),
+          program_name, program_name);
+  printf ("%s\n\n",
+          _(EXIT_STATUS == EXIT_SUCCESS
+            ? N_("Exit with a status code indicating success.")
+            : N_("Exit with a status code indicating failure.")));
+  oputs (HELP_OPTION_DESCRIPTION);
+  oputs (VERSION_OPTION_DESCRIPTION);
+  printf (USAGE_BUILTIN_WARNING, PROGRAM_NAME);
+  emit_ancillary_info (PROGRAM_NAME);
+  exit (status);
+}
+
+int
+main (int argc, char **argv)
+{
+  /* Recognize --help or --version only if it's the only command-line
+     argument.  */
+  if (argc == 2)
+    {
+      initialize_main (&argc, &argv);
+      set_program_name (argv[0]);
+      setlocale (LC_ALL, "");
+      bindtextdomain (PACKAGE, LOCALEDIR);
+      textdomain (PACKAGE);
+
+      /* Note true(1) will return EXIT_FAILURE in the
+         edge case where writes fail with GNU specific options.  */
+      atexit (close_stdout);
+
+      if (streq (argv[1], "--help"))
+        usage (EXIT_STATUS);
+
+      if (streq (argv[1], "--version"))
+        version_etc (stdout, PROGRAM_NAME, PACKAGE_NAME, Version, AUTHORS,
+                     (char *) NULL);
+    }
+
+  return EXIT_STATUS;
+}</pre>
+  </blockquote>
+
+  <p>Look at this fucking bullshit. Why the FUCK does this bullshit require gnulib?</p>
+
+  <p>"Well, this is just not that bad, is it? Can't get worse than this!"</p>
+
+<p>Their implementation of <code>ls</code> makes me want to pry my eyes out. <a href="https://github.com/coreutils/coreutils/blob/master/src/ls.c">I would rather alias <code>ls</code> to <code>printf '%s\n' */</code> than use it.</a></p>
+
+  <p>PS; Dear GNU. I don't need my shitty directories to have color. im not a fucking child.</p>
+
+  <p>Now that you have seen how shitty the code is, the main reason is EEE.</p>
+
+  <p>Without going into too much detail, you adopt the standard (embrace), fuck it all over (extend) by adding GNUisms, and you extinguish portability everywhere else where GNUisms aren't the standard.</p>
+
+  <p>This, in return, makes the shortcut more and more popular amongst shell and script writers that only care about GNU. For all they know, GNU is the most popular! Developers of foo either have to:</p>
+
+  <p>A: Adapt the shell script for POSIX (doable on small utilities, but a nightmare the moment it's a little big. Also, it gets repetitive.)</p>
+
+  <p>B: Implement the GNUisms directly into your already shitty userland (???)</p>
+
+  <p>C: Use GNU, one way or another (like how FreeBSD has <code>/usr/local/bin/gls</code> for GNU ls).</p>
+
+<p><a href="https://en.wikipedia.org/wiki/Embrace,_extend,_and_extinguish#Examples_by_Microsoft">Microslop used this (EEE) method too, just so you know.</a></p>
+
+</body>
+</html>
