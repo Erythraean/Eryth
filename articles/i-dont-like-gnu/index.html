@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>i don't like GNU</title>
+  
   <style>
     body {
       max-width: 650px;
@@ -26,7 +27,11 @@
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
+    .greentext {
+      color: #789922;
+    }
   </style>
+
   <link rel="icon" type="image/png" href="/img/Eryth.png">
 </head>
 
@@ -41,17 +46,9 @@
 
   <h1>why i don't like GNU</h1>
 
-  <p>GNU has always been an interesting project to me.</p>
+  <p>GNU started out as a good idea (as do other projects), but it has quickly fallen into "Embrace, Extend, Extinguish" and as a result, 1, it became a dependency trap 2, the code by GNU is shittier than it has to be.</p>
 
-  <h2>My criticisms</h2>
-
-  <p>Here is my first reason why...</p>
-
-  <p>GNU started out as a good idea (as do other projects), but it has quickly fallen into "Embrace, Extend, Extinguish" and a load of other things.</p>
-
-  <p>GNU has done many bad things, but my (and many others) main complaint is mainly just bloat.</p>
-
-  <p>so i will comlain about that in this article.</p>
+  <p>lets start with the code.</p>
 
   <p>Here is the <a href="https://pubs.opengroup.org/onlinepubs/9799919799/">Open Group specification for true</a>:</p>
 
@@ -117,7 +114,7 @@ CONSEQUENCES OF ERRORS
     None.</pre>
   </blockquote>
 
-  <p>Simple enough, right? Can't be that bad? Just to show you, here is <a href="https://github.com/openbsd/src/blob/master/usr.bin/true/true.c">OpenBSD's implementation of true</a>:</p>
+  <p>Simple enough, right? just to show you, here is <a href="https://github.com/openbsd/src/blob/master/usr.bin/true/true.c">OpenBSD's implementation of true</a>:</p>
 
   <blockquote>
     <pre>int
@@ -129,7 +126,7 @@ main(int argc, char *argv[])
 
   <p>Cool, it did nothing and died with exit code 0.</p>
 
-  <p>Here's GNU's implementation of it:</p>
+  <p>Here's GNU's implementation of it (ohh boy..)</p>
 
   <p><a href="https://github.com/coreutils/coreutils/blob/master/src/true.c">GNU Coreutils: src/true.c</a></p>
 
@@ -209,17 +206,21 @@ main (int argc, char **argv)
 }</pre>
   </blockquote>
 
-  <p>Look at this fucking bullshit. Why the FUCK does this bullshit require gnulib?</p>
+  <p class="greentext">
+  &gt;be GNU<br>
+  &gt;write 73 lines of C just to return 0<br>
+  &gt;add --help and --version anyway
+</p>
 
-  <p>"Well, this is just not that bad, is it? Can't get worse than this!"</p>
+  <p>Look at this fucking bullshit. who needs --help and --version for fucking true/false?? just read the fucking manpages dumbass</p>
 
 <p>Their implementation of <code>ls</code> makes me want to pry my eyes out. <a href="https://github.com/coreutils/coreutils/blob/master/src/ls.c">I would rather alias <code>ls</code> to <code>printf '%s\n' */</code> than use it.</a></p>
 
-  <p>PS; Dear GNU. I don't need my shitty directories to have color. im not a fucking child.</p>
+  <p>gnu,, I don't need my shitty directories to have color. im not a fucking manchild.</p>
 
   <p>Now that you have seen how shitty the code is, the main reason is EEE.</p>
 
-  <p>Without going into too much detail, you adopt the standard (embrace), fuck it all over (extend) by adding GNUisms, and you extinguish portability everywhere else where GNUisms aren't the standard.</p>
+  <p>Without going into too much detail, you adopt the standard (embrace), fuck it all over (extend) (by adding GNUisms), and you extinguish portability everywhere else where GNUisms aren't the standard.</p>
 
   <p>This, in return, makes the shortcut more and more popular amongst shell and script writers that only care about GNU. For all they know, GNU is the most popular! Developers of foo either have to:</p>
 
@@ -230,6 +231,25 @@ main (int argc, char **argv)
   <p>C: Use GNU, one way or another (like how FreeBSD has <code>/usr/local/bin/gls</code> for GNU ls).</p>
 
 <p><a href="https://en.wikipedia.org/wiki/Embrace,_extend,_and_extinguish#Examples_by_Microsoft">Microslop used this (EEE) method too, just so you know.</a></p>
+
+<p>this also makes glibc (gnus shitty libc) a dependency trap</p>
+
+<p>Just like Gnu coreutils extended posix with flags nobody asked for, glibc extended the standard C library with non-standard gnuisms. once developers start relying on conveniences like asprintf, strcasestr, or glibc specific extensions their software stops compiling against clean posix-y libcs like musl or the bsds that ARENT shitty</p>
+
+<p>even worse glibc locks binaries to the exact environment they were built in because it relies on symbol versioning without foreward compatability. a binary compiled on a modern distro wont run on a slightly older one spitting out <code>GLIBC_2.XX not found</code> over basic c functions that havent had any meaningful change in decades.</p>
+
+<p>And you can't even statically link cleanly. Try compiling a static binary against glibc and it immediately complains that things like dns resolution (nss) and dlopen still need the host's matching shared libraries at runtime anyway.</p>
+
+<p>and glibc actively props up proprietary software, the thing gnu claims to hate</p>
+
+<p>the fsf licensed glibc under the LGPL specifically so closed-source programs could dynamically link against it. combine that with broken static linking and zero forward compatability, and proprietary vendors are practically forced to ship bloated comtainers, appimages, or custom runtime wrappers just to drag a working glibc along with their shitty binary.</p>
+
+<p>Gnu absolutely sucks. they even lie to (you) nugoys!! they are dogmatic dumbasses even with their kernel, Gnu/Hurd!</p>
+
+
+<p>they added a flag for being posix OUT OF SPITE back then you had to specify "POSIX_ME_HARDER" until they changed it to "POSIXLY_CORRECT" (and stallman noted in a 1999 interview that a slightly prudish board member convinced him to, and that he regretted the rename.)</p>
+
+<p>Use musl, BSD, plan9front, hell use a operating system developed by a lunatic that claims to have gotten divine intellect. just stop using gnu.</p>
 
 </body>
 </html>
