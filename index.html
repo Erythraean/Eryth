@@ -13,12 +13,26 @@
 
 <header>
     <h1>Eryth(raean)</h1>
-    <p>hello welcome to my shitty personal website</p>
+    <p id="splash">hello welcome to my shitty personal website</p>
 
     <nav class="breadcrumb" aria-label="Breadcrumb">
         <span aria-current="page">/</span>
     </nav>
 </header>
+
+<script>
+const splashes = [
+    "hello welcome to my shitty personal website",
+    "waylandchads vvonned",
+    "derive linuks is when no drivers or somethin",
+    "nvidia, fuck you!",
+    "bloat is when more than 9 lines of c",
+    "POSIX_ME_HARDER~!",
+    "soystemd was a mistake"
+];
+document.getElementById("splash").textContent =
+    splashes[Math.floor(Math.random() * splashes.length)];
+</script>
 
 <hr>
 
